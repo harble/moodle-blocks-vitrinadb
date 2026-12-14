@@ -368,11 +368,32 @@
 }
 
 /* Inner-title mode fallback: when no banner image is available the course
+ * name overlaid on the banner is the only title. Hide the page heading.
  * name is shown as a prominent meta line under the page header. */
 .vitrinadb-catalog-meta-inner {
     color: #212529;
     font-size: 1.8rem;
     font-weight: 700;
+}
+
+/* Single-node channel path indicator overlaid on the catalog banner:
+ * horizontally centered, vertically at one third of the banner height,
+ * white text with a slight letter spacing and no shadow. */
+.vitrinadb-catalog-channelpath {
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 90%;
+    z-index: 3;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.13em;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.33), 0 1px 1px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    pointer-events: none;
 }
 #page-blocks-vitrinadb-detail .content-layout {
     max-width: 940px;
@@ -972,6 +993,10 @@
 }
 /* End of catalog filter layout */
 
+#page-blocks-vitrinadb-index #vitrina-filtercol {
+    background-color: #fff;
+}
+
 /* Embedded/minimal catalog mode (index.php?embed=1): hide global
  * chrome and filter column so that only the core results area is shown.
  */
@@ -1013,6 +1038,38 @@
 
 .path-blocks-vitrinadb .filterfulltext button:hover {
     opacity: 0.8;
+}
+
+#vitrina-filtercol .filterfulltext,
+#vitrina-filtercol select.form-control {
+    border-radius: 6px;
+}
+
+#vitrina-filtercol .filterfulltext input {
+    padding: 5px 10px;
+    border-radius: 6px 0 0 6px;
+}
+
+#vitrina-filtercol .filterfulltext button {
+    border-radius: 0 6px 6px 0;
+}
+
+#vitrina-filtercol select.form-control {
+    font-size: 13.5px;
+    color: #000;
+}
+
+#vitrina-filtercol .filterfulltext input::placeholder {
+    font-size: 13.5px;
+}
+
+#vitrina-filtercol .filtercontrol[data-key="channels"] > h5 {
+    font-size: 15px;
+    color: #000;
+}
+
+#vitrina-filtercol .filtercontrol[data-key="channels"] .filter-option {
+    color: #000;
 }
 
 .path-blocks-vitrinadb .filtercontrol > h5 {
@@ -1113,6 +1170,24 @@
     width: auto;
 }
 
+#vitrina-filtercol .filtercontrol[data-key="channels"] .filter-optiongroup {
+    padding-left: 0 !important;
+    max-width: none;
+}
+
+#vitrina-filtercol .filtercontrol[data-key="channels"] .filter-optiongroup > .filteroptions {
+    margin-left: 2ch;
+}
+
+#vitrina-filtercol .filtercontrol[data-key="channels"] .filter-option > label {
+    min-width: 0;
+}
+
+#vitrina-filtercol .filtercontrol[data-key="channels"] .filter-option > .tree-toggle {
+    margin-right: 0;
+    color: #bcbcbc;
+}
+
 /* Channels "select all" tri-state (single-node) mode --------------------------------- */
 
 /* Custom three-state appearance for the channels "select all" checkbox, driven
@@ -1179,7 +1254,6 @@
     border-radius: 4px;
     padding: 2px 6px;
 }
-
 .filtercontrol[data-key="channels"] .filter-option.vitrina-node-selected > label {
     font-weight: bold;
     color: #0d6efd !important;
