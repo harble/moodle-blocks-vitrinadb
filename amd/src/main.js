@@ -1187,6 +1187,22 @@ export const filters = (uniqueid, selectedfilters = [], pendingdenied = false) =
         return normalizeChannelPath($label.text());
     };
 
+    // Default-hidden container overlaid on the catalog banner. It shows the
+    // active single-node channel path ("父节点\子节点") when a channel node
+    // is picked and hides itself otherwise.
+    var $channelPathBanner = $('.vitrinadb-catalog-channelpath').first();
+    var updateChannelPathBanner = function(value) {
+        if (!$channelPathBanner.length) {
+            return;
+        }
+        var path = normalizeChannelPath(value);
+        if (selectAllState === 'single' && path !== '') {
+            $channelPathBanner.text(path.replace(/\//g, '\\')).show();
+        } else {
+            $channelPathBanner.text('').hide();
+        }
+    };
+
     var setSelectAllDisabled = function(disabled) {
         if ($selectAllChannels.length) {
             $selectAllChannels.prop('disabled', disabled);
@@ -1221,6 +1237,7 @@ export const filters = (uniqueid, selectedfilters = [], pendingdenied = false) =
             if ($channelsControl.length) {
                 $channelsControl.find('.filter-option').removeClass('vitrina-node-selected vitrina-node-ancestor vitrina-node-permitted');
             }
+            updateChannelPathBanner('');
             updateTreeExpansion();
             refreshSelectAllUI();
             return true;
@@ -1493,6 +1510,9 @@ export const filters = (uniqueid, selectedfilters = [], pendingdenied = false) =
                 var $icon = $option.parents('.filter-optiongroup.haschilds').find('> .filter-option .tree-toggle');
                 $icon.removeClass('fa-plus-circle').addClass('fa-minus-circle');
 
+                // Overlay the selected node path on the catalog banner.
+                updateChannelPathBanner(channelpath);
+
                 applyFilters(true);
             });
         }
@@ -1519,6 +1539,7 @@ export const filters = (uniqueid, selectedfilters = [], pendingdenied = false) =
                 if (next === 'single') {
                     // Enter single-node mode: clear any previous node scope.
                     gSingleNodeValues = [];
+                    updateChannelPathBanner('');
                 } else {
                     gSingleNodeValues = [];
 
@@ -1531,6 +1552,7 @@ export const filters = (uniqueid, selectedfilters = [], pendingdenied = false) =
                 // Remove node highlighting when leaving single-node mode.
                 if (next !== 'single') {
                     $channelsControl.find('.filter-option').removeClass('vitrina-node-selected vitrina-node-ancestor vitrina-node-permitted');
+                    updateChannelPathBanner('');
                 }
 
                 refreshSelectAllUI();

@@ -497,7 +497,14 @@ if ($embed !== 1) {
         if ($innertitle !== '') {
             $innertitlehtml = html_writer::tag('div', s($innertitle), ['class' => 'vitrinadb-catalog-inner-title']);
         }
-        $coverimginner = $innertitlehtml . $img;
+        // Single-node (channel) path indicator overlaid on the banner image.
+        // main.js fills it in when a single channel node is clicked and
+        // hides it otherwise.
+        $channelpathhtml = html_writer::tag('div', '', ['class' => 'vitrinadb-catalog-channelpath']);
+
+        // Inner title mode: overlay the course name on the banner image,
+        // near the left edge (white text with a dark shadow via CSS).
+        $coverimginner = $innertitlehtml . $img . $channelpathhtml;
         $coverimgdiv = html_writer::div($coverimginner, 'vitrinadb-catalog-courseimage' . ($innertitle !== '' ? ' vitrinadb-catalog-courseimage-hasinner' : ''));
         
         // Add new entry button (positioned absolutely over the cover image)
@@ -510,7 +517,7 @@ if ($embed !== 1) {
                 'title' => s($newentrytext),
             ]);
             $coverimgdiv = html_writer::div(
-                $innertitlehtml . $img . html_writer::div($buttonhtml, 'vitrinadb-newentry-button-container'),
+                $innertitlehtml . $img . $channelpathhtml . html_writer::div($buttonhtml, 'vitrinadb-newentry-button-container'),
                 'vitrinadb-catalog-courseimage' . ($innertitle !== '' ? ' vitrinadb-catalog-courseimage-hasinner' : '')
             );
         }
