@@ -1343,7 +1343,9 @@ export const filters = (uniqueid, selectedfilters = [], pendingdenied = false) =
 
         // A node-external trigger while in single-node mode: drop the active
         // single-node scope and search across ALL channels (as if every
-        // category were selected), and clear the node highlight.
+        // category were selected), and clear the node highlight. The banner
+        // subtitle must also disappear here: it only represents a node the
+        // user explicitly clicked, not an external combination query.
         if (gChannelsSelectAllState === 'single' && !fromNode) {
             if (gPendingAllowedChannels.length === 0) {
                 // No restricted pending-approval scope: drop the active
@@ -1357,6 +1359,8 @@ export const filters = (uniqueid, selectedfilters = [], pendingdenied = false) =
             // Otherwise the pending-approval permission restricts the query to
             // the permitted channels (gSingleNodeValues already holds them);
             // keep that scope and the node highlighting intact.
+            // Either way the query is not a node click, so hide the subtitle.
+            updateChannelPathBanner('');
         }
 
         if (!loading) {
