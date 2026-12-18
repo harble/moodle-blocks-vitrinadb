@@ -252,6 +252,8 @@ $string['showstatus_all'] = '不限';
 // Author filter.
 $string['authorfilter'] = '作者';
 $string['author_all'] = '不限';
+$string['shareuserhomepage'] = '{$a}的主页';
+$string['shareusershare'] = '{$a}在本类目的分享';
 
 // No data for the selected author (URL author=...). The old alert() was
 // replaced by a centered modal.

@@ -252,6 +252,8 @@ $string['showstatus_all'] = 'No limit';
 // Author filter.
 $string['authorfilter'] = 'Author';
 $string['author_all'] = 'No limit';
+$string['shareuserhomepage'] = '{$a}\'s homepage';
+$string['shareusershare'] = '{$a}\'s shares in this category';
 
 // No data for the selected author (URL author=...). The old alert() was
 // replaced by a centered modal.

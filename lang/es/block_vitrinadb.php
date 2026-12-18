@@ -233,6 +233,8 @@ $string['showstatus_all'] = 'Sin límite';
 // Filtro de autor.
 $string['authorfilter'] = 'Autor';
 $string['author_all'] = 'Sin límite';
+$string['shareuserhomepage'] = 'Página de {$a}';
+$string['shareusershare'] = 'Compartido por {$a} en esta categoría';
 
 // Sin datos para el autor seleccionado (URL author=...). La antigua alerta() se
 // sustituye por una ventana modal centrada.

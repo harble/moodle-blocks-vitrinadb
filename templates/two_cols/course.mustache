@@ -136,14 +136,14 @@
                     <div class="resource-shareinfo">
                         {{#sharedbyavatar}}
                         <div class="resource-share-avatar">
-                            <a href="{{baseurl}}/user/profile.php?id={{sharedbyid}}" target="_blank" rel="noopener noreferrer">
+                            <a href="{{baseurl}}/local/darenrank/profile.php?user={{sharedbyid}}" title="{{#str}}shareuserhomepage, block_vitrinadb, {{sharedbyname}}{{/str}}" target="_blank" rel="noopener noreferrer">
                                 <img src="{{sharedbyavatar}}" alt="{{sharedbyname}}">
                             </a>
                         </div>
                         {{/sharedbyavatar}}
                         <div class="resource-share-text">
                             <div class="resource-share-name">
-                                <a href="{{baseurl}}/blocks/vitrinadb/?view={{view}}&id={{instanceid}}&author={{sharedbyid}}" target="_blank" rel="noopener noreferrer">{{sharedbyname}}</a>
+                                <a href="{{baseurl}}/blocks/vitrinadb/?view={{view}}&id={{instanceid}}&author={{sharedbyid}}" title="{{#str}}shareusershare, block_vitrinadb, {{sharedbyname}}{{/str}}" target="_blank" rel="noopener noreferrer">{{sharedbyname}}</a>
                             </div>
                             <div class="resource-share-divider"></div>
                             <div class="resource-share-days">{{shareddayslabel}}</div>
