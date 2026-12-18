@@ -395,6 +395,12 @@
     text-align: center;
     pointer-events: none;
 }
+
+/* When the single-node channel path is shown on the banner, lift the inner
+ * course title up a bit so it does not collide with the path text. */
+#page-blocks-vitrinadb-index .vitrinadb-catalog-courseimage-hasinner .vitrinadb-catalog-inner-title.vitrinadb-catalog-channelpath-shown {
+    margin-bottom: 40px;
+}
 #page-blocks-vitrinadb-detail .content-layout {
     max-width: 940px;
     margin: auto;

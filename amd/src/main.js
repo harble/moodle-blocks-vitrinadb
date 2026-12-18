@@ -1191,6 +1191,7 @@ export const filters = (uniqueid, selectedfilters = [], pendingdenied = false) =
     // active single-node channel path ("父节点\子节点") when a channel node
     // is picked and hides itself otherwise.
     var $channelPathBanner = $('.vitrinadb-catalog-channelpath').first();
+    var $innerChannelTitle = $('.vitrinadb-catalog-inner-title').first();
     var updateChannelPathBanner = function(value) {
         if (!$channelPathBanner.length) {
             return;
@@ -1198,8 +1199,14 @@ export const filters = (uniqueid, selectedfilters = [], pendingdenied = false) =
         var path = normalizeChannelPath(value);
         if (selectAllState === 'single' && path !== '') {
             $channelPathBanner.text(path.replace(/\//g, '\\')).show();
+            if ($innerChannelTitle.length) {
+                $innerChannelTitle.addClass('vitrinadb-catalog-channelpath-shown');
+            }
         } else {
             $channelPathBanner.text('').hide();
+            if ($innerChannelTitle.length) {
+                $innerChannelTitle.removeClass('vitrinadb-catalog-channelpath-shown');
+            }
         }
     };
 
