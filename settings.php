@@ -242,6 +242,8 @@ if ($ADMIN->fulltree) {
     // Sort by default (only the supported resource sort modes).
     $options = [
         'default' => get_string('sortdefault', 'block_vitrinadb'),
+        'timecreated' => get_string('sortbytimecreated', 'block_vitrinadb'),
+        'timemodified' => get_string('sortbytimemodified', 'block_vitrinadb'),
         'alphabetically' => get_string('sortalphabetically', 'block_vitrinadb'),
         'code' => get_string('sortbycode', 'block_vitrinadb'),
     ];

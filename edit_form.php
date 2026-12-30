@@ -176,9 +176,11 @@ class block_vitrinadb_edit_form extends block_edit_form {
             $mform->addHelpButton('config_tags', 'resourcetagsfilter', 'block_vitrinadb');
         }
 
-        // Sort by default (per instance, same three modes as global setting).
+        // Sort by default (per instance, same modes as global setting).
         $sortOptions = [
             'default' => get_string('sortdefault', 'block_vitrinadb'),
+            'timecreated' => get_string('sortbytimecreated', 'block_vitrinadb'),
+            'timemodified' => get_string('sortbytimemodified', 'block_vitrinadb'),
             'alphabetically' => get_string('sortalphabetically', 'block_vitrinadb'),
             'code' => get_string('sortbycode', 'block_vitrinadb'),
         ];

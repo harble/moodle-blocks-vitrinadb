@@ -1015,7 +1015,7 @@ class controller {
      * @param int|null $dataid Optional specific Database (mod_data) instance id to restrict to.
      * @param string $view View key (default, recents, greats, premium).
      * @param array $filters Filters list (channels, tags, fulltext, author, pending).
-     * @param string $sort Sort key for records (default, alphabetically, code).
+     * @param string $sort Sort key for records (default, timecreated, timemodified, alphabetically, code).
      * @param string $sortdirection Sort direction (asc or desc).
      * @param int $amount Max number of records to return (0 = no limit).
      * @param int $initial Offset from which to start (0-based).
@@ -1121,9 +1121,9 @@ class controller {
 
         // Normalise sort key for resources.
         $sort = trim(strtolower($sort));
-        if ($sort === '' || $sort === 'timecreated' || $sort === 'default') {
+        if ($sort === '' || $sort === 'default') {
             $sort = 'default';
-        } else if ($sort !== 'alphabetically' && $sort !== 'code') {
+        } else if (!in_array($sort, ['timecreated', 'timemodified', 'alphabetically', 'code'])) {
             // Any unsupported key falls back to default.
             $sort = 'default';
         }
@@ -1346,6 +1346,12 @@ class controller {
                         break;
                     case 'code':
                         $keyexpr = 'LOWER(dc.fc_code)';
+                        break;
+                    case 'timecreated':
+                        $keyexpr = 'r.timecreated';
+                        break;
+                    case 'timemodified':
+                        $keyexpr = 'r.timemodified';
                         break;
                     case 'default':
                     default:

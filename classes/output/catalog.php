@@ -288,6 +288,8 @@ class catalog implements renderable, templatable {
         // Only expose the supported sort modes for resources.
         $sortlabels = [
             'default' => get_string('sortdefault', 'block_vitrinadb'),
+            'timecreated' => get_string('sortbytimecreated', 'block_vitrinadb'),
+            'timemodified' => get_string('sortbytimemodified', 'block_vitrinadb'),
             'alphabetically' => get_string('sortalphabetically', 'block_vitrinadb'),
             'code' => get_string('sortbycode', 'block_vitrinadb'),
         ];
