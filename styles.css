@@ -1631,10 +1631,10 @@
 }
 
 .vitrina-line-controls .vitrina-line-arrow.vitrina-line-more-btn {
-    width: auto;
+    width: auto !important;
     min-width: 52px;
     border-radius: 16px;
-    padding: 0 12px;
+    padding: 0 12px !important;
     font-size: 14px;
     font-weight: normal;
 }
