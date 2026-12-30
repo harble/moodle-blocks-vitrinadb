@@ -235,6 +235,8 @@ $string['filetype_html'] = 'HTML';
 $string['resource_channels_title'] = 'Channels: {$a}';
 $string['resource_tags_title'] = 'Tags: {$a}';
 $string['resource_code_title'] = 'Code: {$a}';
+$string['resource_timecreated_title'] = 'Creation date: {$a}';
+$string['resource_timemodified_title'] = 'Modification date: {$a}';
 
 // Pinned / prime / hidden resources.
 $string['pinnedlabel'] = 'Pinned';

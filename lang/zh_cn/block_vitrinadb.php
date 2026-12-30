@@ -235,6 +235,8 @@ $string['filetype_html'] = 'HTML';
 $string['resource_channels_title'] = '频道：{$a}';
 $string['resource_tags_title'] = '标签：{$a}';
 $string['resource_code_title'] = '代码：{$a}';
+$string['resource_timecreated_title'] = '创建时间：{$a}';
+$string['resource_timemodified_title'] = '修改时间：{$a}';
 
 // Pinned / prime / hidden resources.
 $string['pinnedlabel'] = '置顶';

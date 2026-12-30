@@ -178,7 +178,6 @@ class block_vitrinadb_edit_form extends block_edit_form {
 
         // Sort by default (per instance, same modes as global setting).
         $sortOptions = [
-            'default' => get_string('sortdefault', 'block_vitrinadb'),
             'timecreated' => get_string('sortbytimecreated', 'block_vitrinadb'),
             'timemodified' => get_string('sortbytimemodified', 'block_vitrinadb'),
             'alphabetically' => get_string('sortalphabetically', 'block_vitrinadb'),

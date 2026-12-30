@@ -1818,6 +1818,26 @@ class controller {
                     }
                 }
 
+                // Append the date information. When sorting by creation date, always
+                // show the creation date; otherwise show the modification date when
+                // available, falling back to the creation date.
+                if ($sort === 'timecreated') {
+                    $datetitle = get_string('resource_timecreated_title', 'block_vitrinadb',
+                        userdate($record->timecreated, get_string('strftimedatetime', 'langconfig')));
+                } else if (!empty($record->timemodified)) {
+                    $datetitle = get_string('resource_timemodified_title', 'block_vitrinadb',
+                        userdate($record->timemodified, get_string('strftimedatetime', 'langconfig')));
+                } else {
+                    $datetitle = get_string('resource_timecreated_title', 'block_vitrinadb',
+                        userdate($record->timecreated, get_string('strftimedatetime', 'langconfig')));
+                }
+
+                if ($sharefiletitle !== '') {
+                    $sharefiletitle .= "\n" . $datetitle;
+                } else {
+                    $sharefiletitle = $datetitle;
+                }
+
                 $resource = new \stdClass();
                 $resource->courseid = $course->id;
                 $resource->category = $course->category;

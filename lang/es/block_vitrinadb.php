@@ -227,6 +227,8 @@ $string['draftlabel'] = 'Borrador';
 $string['resource_channels_title'] = 'Canales: {$a}';
 $string['resource_tags_title'] = 'Etiquetas: {$a}';
 $string['resource_code_title'] = 'Código: {$a}';
+$string['resource_timecreated_title'] = 'Fecha de creación: {$a}';
+$string['resource_timemodified_title'] = 'Fecha de modificación: {$a}';
 
 // Filtro de estado de visualización.
 $string['showstatusfilter'] = 'Estado de visualización';

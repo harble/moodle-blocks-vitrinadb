@@ -241,7 +241,6 @@ if ($ADMIN->fulltree) {
 
     // Sort by default (only the supported resource sort modes).
     $options = [
-        'default' => get_string('sortdefault', 'block_vitrinadb'),
         'timecreated' => get_string('sortbytimecreated', 'block_vitrinadb'),
         'timemodified' => get_string('sortbytimemodified', 'block_vitrinadb'),
         'alphabetically' => get_string('sortalphabetically', 'block_vitrinadb'),
@@ -251,7 +250,7 @@ if ($ADMIN->fulltree) {
     $name = 'block_vitrinadb/sortbydefault';
     $title = get_string('sortbydefault', 'block_vitrinadb');
     $help = get_string('sortbydefault_help', 'block_vitrinadb');
-    $setting = new admin_setting_configselect($name, $title, $help, 'default', $options);
+    $setting = new admin_setting_configselect($name, $title, $help, 'timecreated', $options);
     $settings->add($setting);
 
     // Sort direction.
